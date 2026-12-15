@@ -31,6 +31,7 @@ header a.current, footer a.current{ font-weight:700; }
 .sns-row{ display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:6px; }
 .sns-row a{ display:inline-flex; }
 .sns-row img{ display:block; object-fit:contain; }
+@media (min-width:1024px){ body{ background:#F4F3EF; } .site-frame{ max-width:960px; margin:0 auto; background:#FFFFFF; } }
 </style>
 <script>
 var __cardFrames = [];
@@ -40,6 +41,7 @@ function __cardScale(){
   var BASE_WIDTH = 480, MAX_SCALE = 1.36;
   var landscape = window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
   var w = window.innerWidth || document.documentElement.clientWidth || 375;
+  if(w >= 1024) return 1;
   return landscape ? Math.min(MAX_SCALE, Math.max(1, w / BASE_WIDTH)) : 1;
 }
 function __cardApplyScale(doc, scale){
@@ -124,7 +126,7 @@ window.addEventListener("orientationchange", __cardOnViewportChange, {passive:tr
   <nav><a href="index.html">TOP</a> | <a href="career.html" class="current" aria-current="page">CAREER</a> | <a href="works.html">WORKS</a> | <a href="contact.html">CONTACT</a></nav>
 </header>
 <main class="site-body"><div class="card-list">
-    <div class="card card-html" style="margin-bottom:20px;"><iframe scrolling="no" style="height:60px" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
+    <div class="card card-html" style="margin-bottom:20px;"><iframe scrolling="no" style="aspect-ratio:3/1;height:auto" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
 <html lang=&quot;ja&quot;>
 <head><style>html, body { margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; min-height:0 !important; height:auto !important; overflow:hidden !important; -webkit-text-size-adjust:100% !important; text-size-adjust:100% !important; }.page, .site-frame, .wrap { margin:0 !important; padding-top:0 !important; padding-bottom:0 !important; max-width:none !important; width:100% !important; min-height:0 !important; height:auto !important; }body > :last-child { margin-bottom:0 !important; }img, video, iframe { max-width:100% !important; }</style>
 <meta charset=&quot;utf-8&quot;>

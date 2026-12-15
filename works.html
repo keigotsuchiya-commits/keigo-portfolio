@@ -31,6 +31,7 @@ header a.current, footer a.current{ font-weight:700; }
 .sns-row{ display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:6px; }
 .sns-row a{ display:inline-flex; }
 .sns-row img{ display:block; object-fit:contain; }
+@media (min-width:1024px){ body{ background:#F4F3EF; } .site-frame{ max-width:960px; margin:0 auto; background:#FFFFFF; } }
 </style>
 <script>
 var __cardFrames = [];
@@ -40,6 +41,7 @@ function __cardScale(){
   var BASE_WIDTH = 480, MAX_SCALE = 1.36;
   var landscape = window.matchMedia && window.matchMedia("(orientation: landscape)").matches;
   var w = window.innerWidth || document.documentElement.clientWidth || 375;
+  if(w >= 1024) return 1;
   return landscape ? Math.min(MAX_SCALE, Math.max(1, w / BASE_WIDTH)) : 1;
 }
 function __cardApplyScale(doc, scale){
@@ -124,7 +126,7 @@ window.addEventListener("orientationchange", __cardOnViewportChange, {passive:tr
   <nav><a href="index.html">TOP</a> | <a href="career.html">CAREER</a> | <a href="works.html" class="current" aria-current="page">WORKS</a> | <a href="contact.html">CONTACT</a></nav>
 </header>
 <main class="site-body"><div class="card-list">
-    <div class="card card-html" style="margin-bottom:20px;"><iframe scrolling="no" style="height:60px" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
+    <div class="card card-html" style="margin-bottom:20px;"><iframe scrolling="no" style="aspect-ratio:3/1;height:auto" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
 <html lang=&quot;ja&quot;>
 <head><style>html, body { margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; min-height:0 !important; height:auto !important; overflow:hidden !important; -webkit-text-size-adjust:100% !important; text-size-adjust:100% !important; }.page, .site-frame, .wrap { margin:0 !important; padding-top:0 !important; padding-bottom:0 !important; max-width:none !important; width:100% !important; min-height:0 !important; height:auto !important; }body > :last-child { margin-bottom:0 !important; }img, video, iframe { max-width:100% !important; }</style>
 <meta charset=&quot;utf-8&quot;>
@@ -494,17 +496,17 @@ body{ background:#fff; color:#17191A; font-family:'Noto Sans JP',sans-serif; mar
 <div class=&quot;page&quot;>
 <div class=&quot;carousel&quot;>
 <div id=&quot;carouselSlides&quot;>
-  <div class=&quot;slide active&quot;><img src=&quot;images/carousel_card_20260929175047_img1.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>プラットフォーム：PSP®
+  <div class=&quot;slide active&quot;><img src=&quot;images/carousel_card_20260929175047_img1_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>プラットフォーム：PSP®
 ・PlayStation® 3・PlayStation® 4 ・PlayStation® Home</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img2.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>初期段階では柔らかさを表現するため、素材感を感じさせるビジュアルを検討していました。その過程で、あえてスーパーフラットな表現にすることで、NURBSで描かれたロコロコの輪郭の変化を素直に見せられ、より柔らかさを表現できるのではないかと考え、方向性を決定しました。その後、細部の調整を重ね、最終的なビジュアルへと仕上げていきました。</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img3.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>初期段階におけるロコロコのデザイン案</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img4.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>最終的なビジュアル表現</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img5.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>最終的なビジュアル表現</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img6.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>「LocoRoco®2」制作時、外部制作会社への発注に向けて作成したムービー用の絵コンテです。ストーリー進行に関わるムービー約6本に加え、リワード用のムービー数十本、クレイアニメ調の特別ムービー1本を制作しました。主に絵コンテの作成と、制作された成果物へのフィードバックを担当しました。</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img7.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>当初はロゴデザインのみを担当する予定でしたが、作品の世界観に合うフォントがなかなか見つからず、ディレクターとの「それなら作っちゃう？」という会話をきっかけに、オリジナルフォントを制作することになりました。Illustratorで文字をデザインした後、TTFditを使用してTrueTypeフォントとして作成しました。</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img8.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>「LocoRoco®」シリーズの商品化許諾契約を締結したライセンシー向けに制作したスタイルガイドです。ロゴ、キャラクター、各種デザインエレメントを商品化に使用する際のルールやガイドラインを定め、作品の世界観を一貫して展開できるよう設計しました。</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img9.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>「ロコロコのうた」オリジナルサウンドトラックのCDパッケージ一式をデザイン</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img10.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>JAPAN Studioの新年の挨拶用に制作したイラスト</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img2_hd.png&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>初期段階では柔らかさを表現するため、素材感を感じさせるビジュアルを検討していました。その過程で、あえてスーパーフラットな表現にすることで、NURBSで描かれたロコロコの輪郭の変化を素直に見せられ、より柔らかさを表現できるのではないかと考え、方向性を決定しました。その後、細部の調整を重ね、最終的なビジュアルへと仕上げていきました。</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img3_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>初期段階におけるロコロコのデザイン案</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img4_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>最終的なビジュアル表現</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img5_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>最終的なビジュアル表現</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img6_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>「LocoRoco®2」制作時、外部制作会社への発注に向けて作成したムービー用の絵コンテです。ストーリー進行に関わるムービー約6本に加え、リワード用のムービー数十本、クレイアニメ調の特別ムービー1本を制作しました。主に絵コンテの作成と、制作された成果物へのフィードバックを担当しました。</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img7_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>当初はロゴデザインのみを担当する予定でしたが、作品の世界観に合うフォントがなかなか見つからず、ディレクターとの「それなら作っちゃう？」という会話をきっかけに、オリジナルフォントを制作することになりました。Illustratorで文字をデザインした後、TTFditを使用してTrueTypeフォントとして作成しました。</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img8_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>「LocoRoco®」シリーズの商品化許諾契約を締結したライセンシー向けに制作したスタイルガイドです。ロゴ、キャラクター、各種デザインエレメントを商品化に使用する際のルールやガイドラインを定め、作品の世界観を一貫して展開できるよう設計しました。</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img9_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>「ロコロコのうた」オリジナルサウンドトラックのCDパッケージ一式をデザイン</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929175047_img10_hd.png&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>JAPAN Studioの新年の挨拶用に制作したイラスト</p></div></div>
 </div>
 <div class=&quot;carousel-nav&quot;>
   <button id=&quot;carouselPrev&quot;>←</button>
@@ -595,11 +597,11 @@ body{ background:#fff; color:#17191A; font-family:'Noto Sans JP',sans-serif; mar
 <div class=&quot;page&quot;>
 <div class=&quot;carousel&quot;>
 <div id=&quot;carouselSlides&quot;>
-  <div class=&quot;slide active&quot;><img src=&quot;images/carousel_card_20260929205755_img1.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>プラットフォーム：Playstation®Vita</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929205755_img2.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>ビジュアルの方向性は初期段階から、「アナログ感」「温かみ」「手触り感」を軸に検討していました。その方向性を保ちながら複数のデザイン案を制作し、検証を重ねて最終的なビジュアルへとまとめていきました。</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929205755_img3.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>最終的なビジュアル表現</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929205755_img4.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>最終的なビジュアル表現</p></div></div>
-  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929205755_img5.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>後任や関係者がアップデート業務を引き継げるように作成した「near」Design Guidelineです。「near」のデザインコンセプトやルール、制作環境、各種設定や制作手順などを整理・体系化し、全46ページにまとめました。担当者が変わってもビジュアルの一貫性を維持できるよう、実制作に必要な情報を共有することを目的とした資料です。
+  <div class=&quot;slide active&quot;><img src=&quot;images/carousel_card_20260929205755_img1_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>プラットフォーム：Playstation®Vita</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929205755_img2_hd.png&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>ビジュアルの方向性は初期段階から、「アナログ感」「温かみ」「手触り感」を軸に検討していました。その方向性を保ちながら複数のデザイン案を制作し、検証を重ねて最終的なビジュアルへとまとめていきました。</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929205755_img3_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>最終的なビジュアル表現</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929205755_img4_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>最終的なビジュアル表現</p></div></div>
+  <div class=&quot;slide&quot;><img src=&quot;images/carousel_card_20260929205755_img5_hd.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>後任や関係者がアップデート業務を引き継げるように作成した「near」Design Guidelineです。「near」のデザインコンセプトやルール、制作環境、各種設定や制作手順などを整理・体系化し、全46ページにまとめました。担当者が変わってもビジュアルの一貫性を維持できるよう、実制作に必要な情報を共有することを目的とした資料です。
 ※全46ページより一部抜粋</p></div></div>
 </div>
 <div class=&quot;carousel-nav&quot;>
@@ -694,7 +696,7 @@ body{ background:#fff; color:#17191A; font-family:'Noto Sans JP',sans-serif; mar
 <div class=&quot;page&quot;>
 <div class=&quot;carousel&quot;>
 <div id=&quot;carouselSlides&quot;>
-  <div class=&quot;slide active&quot;><img src=&quot;images/img_18.jpg&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>プロモーション用のイラスト・PC用壁紙のデザイン</p></div></div>
+  <div class=&quot;slide active&quot;><img src=&quot;images/img_18_hd_169.png&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;&quot;><p>プロモーション用のイラスト・PC用壁紙のデザイン</p></div></div>
 </div>
 <div class=&quot;carousel-nav&quot; style=&quot;display:none&quot;>
   <button id=&quot;carouselPrev&quot;>←</button>
@@ -786,7 +788,7 @@ body{ background:#fff; color:#17191A; font-family:'Noto Sans JP',sans-serif; mar
 <div class=&quot;page&quot;>
 <div class=&quot;carousel&quot;>
 <div id=&quot;carouselSlides&quot;>
-  <div class=&quot;slide active&quot;><img src=&quot;images/img_19.png&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;text-align:center;&quot;></div></div>
+  <div class=&quot;slide active&quot;><img src=&quot;images/img_19_169.png&quot;><div class=&quot;credit&quot; style=&quot;font-size:8px&quot;>⁠© Sony Interactive Entertainment Inc.⁠</div><div class=&quot;text&quot; style=&quot;font-size:12px;text-align:center;&quot;></div></div>
 </div>
 <div class=&quot;carousel-nav&quot; style=&quot;display:none&quot;>
   <button id=&quot;carouselPrev&quot;>←</button>
