@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KEIGO TSUCHIYA | Portfolio | CONTACT</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/slideshow_(9)_(2)_img1.jpg">
 <style>
 *{ box-sizing:border-box; }
 body{ background:#FFFFFF; color:#17191A; font-family:'Noto Sans JP',sans-serif; margin:0; padding:0; line-height:1.7; }
@@ -31,6 +32,7 @@ header a.current, footer a.current{ font-weight:700; }
 .sns-row{ display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:6px; }
 .sns-row a{ display:inline-flex; }
 .sns-row img{ display:block; object-fit:contain; }
+.cards-pending .card-wait, .cards-pending .site-footer{ visibility:hidden; }
 @media (min-width:1024px){ body{ background:#F4F3EF; } .site-frame{ max-width:960px; margin:0 auto; background:#FFFFFF; } }
 </style>
 <script>
@@ -115,6 +117,27 @@ function __cardOnViewportChange(){
     }
   });
 }
+// 画像やフォントの読み込み完了(onload)を待たず、中身が組み上がった時点で高さを測る。
+// 測り終えるまでのごく短い間だけ、高さが決まっていないカード(card-wait)とフッターを見えなくして、
+// 「潰れた状態から広がって画面がずれる」のを防ぐ。念のため3秒で必ず表示する。
+document.documentElement.className += " cards-pending";
+function __cardReveal(){ document.documentElement.className = document.documentElement.className.replace(/\s*cards-pending/g, ""); }
+setTimeout(__cardReveal, 3000);
+function __cardEarlyInit(){
+  var frames = document.querySelectorAll(".card-html iframe");
+  var pending = 0;
+  for(var i=0;i<frames.length;i++){
+    var f = frames[i];
+    if(f.__cardEarlyDone) continue;
+    var d = null;
+    try{ d = f.contentDocument; }catch(e){}
+    if(d && d.URL === "about:srcdoc" && d.body){ f.__cardEarlyDone = true; __cardIframeOnload(f); }
+    else pending++;
+  }
+  if(document.readyState === "loading" || pending > 0){ setTimeout(__cardEarlyInit, 16); }
+  else { __cardReveal(); }
+}
+setTimeout(__cardEarlyInit, 0);
 window.addEventListener("resize", __cardOnViewportChange, {passive:true});
 window.addEventListener("orientationchange", __cardOnViewportChange, {passive:true});
 </script>
@@ -126,9 +149,9 @@ window.addEventListener("orientationchange", __cardOnViewportChange, {passive:tr
   <nav><a href="index.html">TOP</a> | <a href="career.html">CAREER</a> | <a href="works.html">WORKS</a> | <a href="contact.html" class="current" aria-current="page">CONTACT</a></nav>
 </header>
 <main class="site-body"><div class="card-list">
-    <div class="card card-html" style="margin-bottom:16px;"><iframe scrolling="no" style="aspect-ratio:3/1;height:auto" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
+    <div class="card card-html" style="margin-bottom:16px;"><iframe scrolling="no" style="aspect-ratio:3/1;height:auto;background:#EEEEEE" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
 <html lang=&quot;ja&quot;>
-<head><style>html, body { margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; min-height:0 !important; height:auto !important; overflow:hidden !important; -webkit-text-size-adjust:100% !important; text-size-adjust:100% !important; }.page, .site-frame, .wrap { margin:0 !important; padding-top:0 !important; padding-bottom:0 !important; max-width:none !important; width:100% !important; min-height:0 !important; height:auto !important; }body > :last-child { margin-bottom:0 !important; }img, video, iframe { max-width:100% !important; }</style>
+<head><style>html, body { margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; min-height:0 !important; height:auto !important; overflow:hidden !important; -webkit-text-size-adjust:100% !important; text-size-adjust:100% !important; }.page, .site-frame, .wrap { margin:0 !important; padding-top:0 !important; padding-bottom:0 !important; max-width:none !important; width:100% !important; min-height:0 !important; height:auto !important; }body > :last-child { margin-bottom:0 !important; }img, video, iframe { max-width:100% !important; }.ss { background:#EEEEEE !important; }</style>
 <meta charset=&quot;utf-8&quot;>
 <meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;>
 <title>Slideshow</title>
@@ -360,7 +383,7 @@ html,body{margin:0;padding:0}
 </body>
 </html>
 " onload="__cardIframeOnload(this)"></iframe></div>
-    <div class="card card-html" style="margin-bottom:40px;"><iframe scrolling="no" style="height:60px" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
+    <div class="card card-html card-wait" style="margin-bottom:40px;"><iframe scrolling="no" style="height:60px" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
 <html lang=&quot;ja&quot;>
 <head><style>html, body { margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; min-height:0 !important; height:auto !important; overflow:hidden !important; -webkit-text-size-adjust:100% !important; text-size-adjust:100% !important; }.page, .site-frame, .wrap { margin:0 !important; padding-top:0 !important; padding-bottom:0 !important; max-width:none !important; width:100% !important; min-height:0 !important; height:auto !important; }body > :last-child { margin-bottom:0 !important; }img, video, iframe { max-width:100% !important; }</style>
 <meta charset=&quot;UTF-8&quot;>
@@ -397,7 +420,7 @@ body{background:#fff;color:#111;font-family:'Noto Sans JP',sans-serif;margin:0;p
 </div>
 </body>
 </html>" onload="__cardIframeOnload(this)"></iframe></div>
-    <div class="card card-html" style="margin-bottom:16px;"><iframe scrolling="no" style="height:60px" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
+    <div class="card card-html card-wait" style="margin-bottom:16px;"><iframe scrolling="no" style="height:60px" sandbox="allow-scripts allow-popups allow-forms allow-same-origin" srcdoc="<!DOCTYPE html>
 <html lang=&quot;ja&quot;>
 <head><style>html, body { margin:0 !important; padding:0 !important; width:100% !important; max-width:none !important; min-height:0 !important; height:auto !important; overflow:hidden !important; -webkit-text-size-adjust:100% !important; text-size-adjust:100% !important; }.page, .site-frame, .wrap { margin:0 !important; padding-top:0 !important; padding-bottom:0 !important; max-width:none !important; width:100% !important; min-height:0 !important; height:auto !important; }body > :last-child { margin-bottom:0 !important; }img, video, iframe { max-width:100% !important; }</style>
 <meta charset=&quot;UTF-8&quot;>
